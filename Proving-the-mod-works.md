@@ -11,6 +11,10 @@ Two lists in `tests.server` turn *"it booted"* into *"it worked"*.
 | [`expect`](#expect) | A phrase appears in the server log. |
 | [`expect-count`](#expect-count) | A number your mod reports equals what is actually in your source. |
 
+One thing the server cannot prove: that the generated data it loaded is what the
+datagen produces today. A mod committing its datagen output gets that from
+[`tests.datagen`](Configuration#testsdatagen).
+
 A third one, [`report`](#report), asserts nothing: it copies lines from the log
 into the pull request, for what a human should read rather than what proves the
 mod works.
@@ -93,6 +97,11 @@ tests:
 |---|---|
 | `pattern` **or** `regex` | required, one of the two |
 | `message` | optional, what the failure says |
+
+Lines logged **after** the server is up count too: a mod printing from its
+server-started callback writes just after `Done (…)`, so the log is read again
+until every `expect` and `expect-count` line is there, for 30 seconds at most.
+A mod that logged everything before `Done` does not wait.
 
 `message` is what someone reads at 2am in a failure issue. `"the brewing callback
 never ran"` beats `"pattern not found"`.
