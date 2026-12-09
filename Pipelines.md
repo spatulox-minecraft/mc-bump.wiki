@@ -38,10 +38,9 @@ config ──┬── unit-tests      pure JVM logic, seconds
 | `mc-bump-ref` | `v2` | Which mc-bump to run. Only worth changing to test mc-bump itself from a branch. |
 
 <details>
-<summary>@v1</summary>
+<summary>@v1 (deprecated)</summary>
 
-`spatulox-minecraft/mc-bump/.github/workflows/ci.yml@v1`, where `mc-bump-ref`
-defaults to `v1`. The same goes for `auto-update` and `release`.
+> **Deprecated: do not use `@v1`.** The v1 line is no longer maintained. Move to `@v2`: a v1 config runs on it unchanged, see [Migrating](Migrating#from-v1-to-v2).
 
 </details>
 
@@ -131,7 +130,9 @@ whole matrix after each dependency bump.
 | `force` | boolean | `false` | Continue even if the repo is already on that version. |
 
 <details>
-<summary>@v1</summary>
+<summary>@v1 (deprecated)</summary>
+
+> **Deprecated: do not use `@v1`.** The v1 line is no longer maintained. Move to `@v2`: a v1 config runs on it unchanged, see [Migrating](Migrating#from-v1-to-v2).
 
 `minecraft-version` empty means the latest Mojang **release**.
 
@@ -163,6 +164,12 @@ Why the range is widened before the tests, and why the bumps survive a failure:
 - **red**: a **draft** pull request, plus a failure issue linking to it. The
   branch says your mod does *not* support the new version, and the bumps are
   there as a starting point.
+
+The failure issue is **one per release**: `[auto] Minecraft 26.4 — tests failing
+on master` collects every snapshot, pre-release and candidate of 26.4, one
+comment each, naming the exact version. If it was closed, the next failure of a
+26.4 version **reopens** it. A hotfix (`26.4.1`) gets its own issue. The pull
+request, on the other hand, stays one per exact version.
 
 The branch is `release.branch-prefix` plus the Minecraft version, force-pushed,
 and never deleted.
@@ -231,7 +238,9 @@ Four guards, all cheap, before the expensive matrix starts:
    here, or a ninety minute one after the matrix.
 
 <details>
-<summary>@v1</summary>
+<summary>@v1 (deprecated)</summary>
+
+> **Deprecated: do not use `@v1`.** The v1 line is no longer maintained. Move to `@v2`: a v1 config runs on it unchanged, see [Migrating](Migrating#from-v1-to-v2).
 
 Three guards: already released, version proven, tokens. There is no channel
 guard, so every merged `minecraft_version` is published as a release: no

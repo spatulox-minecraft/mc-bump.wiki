@@ -64,7 +64,9 @@ notify:
 ```
 
 <details>
-<summary>@v1</summary>
+<summary>@v1 (deprecated)</summary>
+
+> **Deprecated: do not use `@v1`.** The v1 line is no longer maintained. Move to `@v2`: a v1 config runs on it unchanged, see [Migrating](Migrating#from-v1-to-v2).
 
 There is no `minecraft` section and no `release.channels`. Both are **unknown
 keys** there, and refused as such.
@@ -142,7 +144,9 @@ A version forced through the `minecraft-version` input, or on the command line,
 is targeted whatever its channel.
 
 <details>
-<summary>@v1</summary>
+<summary>@v1 (deprecated)</summary>
+
+> **Deprecated: do not use `@v1`.** The v1 line is no longer maintained. Move to `@v2`: a v1 config runs on it unchanged, see [Migrating](Migrating#from-v1-to-v2).
 
 No channels: the auto-update always targets the latest Minecraft **release**.
 Forcing a release candidate or a snapshot through `minecraft-version` is not
@@ -298,7 +302,9 @@ The upload tasks belong to your build script, so reading the property is up to
 it, see [Getting Started](Getting-Started#gradle-tasks).
 
 <details>
-<summary>@v1</summary>
+<summary>@v1 (deprecated)</summary>
+
+> **Deprecated: do not use `@v1`.** The v1 line is no longer maintained. Move to `@v2`: a v1 config runs on it unchanged, see [Migrating](Migrating#from-v1-to-v2).
 
 `release.channels` does not exist. Whatever `minecraft_version` is merged gets
 published as a release, with no `-Prelease_type`, and the GitHub release is never
@@ -322,7 +328,9 @@ repository where pull requests come from forks and the author never looks at the
 Actions tab.
 
 The failure issue title is **deterministic**, so a re-run comments on the
-existing issue instead of opening a duplicate.
+existing issue instead of opening a duplicate. The auto-update titles it by
+Minecraft release instead (`[auto] Minecraft 26.4 — …`) and reopens it if it was
+closed; see [Pipelines](Pipelines#what-the-pull-request-looks-like).
 
 ---
 
